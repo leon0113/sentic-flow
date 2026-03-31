@@ -38,7 +38,7 @@ const projects = [
         ],
         technologies: ["Vapi AI", "Retell AI", "Twilio", "N8n"],
         gradient: "from-blue-500 via-purple-500 to-pink-500",
-        image: "/schoolCMS.jpeg"
+        image: "/voiceAgent.png"
     },
     {
         id: 2,
@@ -55,7 +55,7 @@ const projects = [
         ],
         technologies: ["Veo3", "HeyGen", "Make.com", "OpenAI"],
         gradient: "from-purple-500 via-pink-500 to-rose-500",
-        image: "/schoolCMS.jpeg"
+        image: "/videoContent.png"
     },
     {
         id: 3,
@@ -72,7 +72,7 @@ const projects = [
         ],
         technologies: ["GoHighLevel", "N8n", "Power Automation"],
         gradient: "from-green-500 via-emerald-500 to-teal-500",
-        image: "/schoolCMS.jpeg"
+        image: "/crm.png"
     },
     {
         id: 4,
@@ -89,7 +89,7 @@ const projects = [
         ],
         technologies: ["N8n", "Retell AI", "Eleven Labs"],
         gradient: "from-orange-500 via-amber-500 to-yellow-500",
-        image: "/schoolCMS.jpeg"
+        image: "/booking.png"
     }
 ];
 

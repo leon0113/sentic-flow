@@ -7,42 +7,42 @@ const projects = [
         title: "School CMS",
         description: "A comprehensive Content Management System designed for educational institutions to manage students, teachers, courses, and administrative tasks efficiently.",
         features: ["Student Management", "Course Scheduling", "Grade Tracking", "Parent Portal"],
-        image: "/schoolCMS.jpeg"
+        image: "/schoolCMS.png"
     },
     {
         id: 2,
         title: "Real Estate Management",
         description: "Advanced property management platform enabling real estate agencies to list, manage, and track properties with integrated client relationship tools.",
         features: ["Property Listings", "Client Management", "Virtual Tours", "Analytics Dashboard"],
-        image: "/schoolCMS.jpeg"
+        image: "/realEstate.png"
     },
     {
         id: 3,
         title: "E-commerce Platform",
         description: "Full-featured online shopping platform with inventory management, payment processing, and customer analytics for modern retail businesses.",
         features: ["Product Catalog", "Payment Gateway", "Order Tracking", "Customer Analytics"],
-        image: "/schoolCMS.jpeg"
+        image: "/ecom.png"
     },
     {
         id: 4,
         title: "Point of Sale (POS)",
         description: "Streamlined POS system for retail and hospitality businesses with real-time inventory tracking and sales reporting capabilities.",
         features: ["Sales Processing", "Inventory Control", "Receipt Generation", "Sales Reports"],
-        image: "/schoolCMS.jpeg"
+        image: "/pos.png"
     },
     {
         id: 5,
         title: "Portfolio Website",
         description: "Modern, responsive portfolio websites for professionals and creatives to showcase their work with stunning visual presentations.",
         features: ["Responsive Design", "Project Showcase", "Contact Forms", "SEO Optimized"],
-        image: "/schoolCMS.jpeg"
+        image: "/portfolio.png"
     },
     {
         id: 6,
         title: "Doctor Appointment Management",
         description: "Healthcare appointment scheduling system connecting patients with doctors, featuring automated reminders and medical record management.",
         features: ["Online Booking", "Appointment Reminders", "Patient Records", "Doctor Schedules"],
-        image: "/schoolCMS.jpeg"
+        image: "/doctor.png"
     }
 ];
 

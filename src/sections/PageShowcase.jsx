@@ -126,7 +126,7 @@ const ChatPreview = ({ messages }) => {
 
 const PageShowcase = () => {
     return (
-        <section className="py-32 relative overflow-hidden" id="showcase">
+        <section className="py-12 md:py-16 relative overflow-hidden" id="showcase">
             {/* Background effects */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/5 to-transparent" />
 
@@ -136,7 +136,7 @@ const PageShowcase = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-center mb-16"
+                    className="text-center mb-8 md:mb-10"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
