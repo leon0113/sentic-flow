@@ -138,7 +138,7 @@ const OurWorks = () => {
     return (
         <div ref={containerRef} className="min-h-screen bg-black text-white pt-32 pb-20">
             {/* Header */}
-            <div className="container mx-auto px-6 mb-20">
+            <div className="container mx-auto px-4 sm:px-6 mb-20">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ const OurWorks = () => {
             </div>
 
             {/* Projects Section with Progress Line */}
-            <div className="container mx-auto px-6 relative">
+            <div className="container mx-auto px-4 sm:px-6 relative">
                 {/* Enhanced Animated Progress Line */}
                 <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2">
                     {/* Background glow effect */}

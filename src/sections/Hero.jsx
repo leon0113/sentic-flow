@@ -29,8 +29,6 @@ const Hero = () => {
     const ctaRef   = useRef(null);
     const statsRef = useRef(null);
     const chatRef  = useRef(null);
-    const marquee1 = useRef(null);
-    const marquee2 = useRef(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -65,13 +63,7 @@ const Hero = () => {
             gsap.to(".hero-orb-a", { scale: 1.25, opacity: 0.12, duration: 4.5, ease: "sine.inOut", repeat: -1, yoyo: true });
             gsap.to(".hero-orb-b", { scale: 1.18, opacity: 0.09, duration: 5.5, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 1.8 });
 
-            // ── Infinite marquee rows ──────────────────────────────────────
-            const m1 = marquee1.current;
-            const m2 = marquee2.current;
-            if (m1 && m2) {
-                gsap.to(m1, { x: "-50%", duration: 32, ease: "linear", repeat: -1 });
-                gsap.to(m2, { x: "0%",   duration: 28, ease: "linear", repeat: -1, startAt: { x: "-50%" } });
-            }
+            // Marquee now uses pure CSS @keyframes — no GSAP needed
         }, heroRef);
 
         return () => ctx.revert();
@@ -263,18 +255,18 @@ const Hero = () => {
                             </div>
                         </div>
 
-                        {/* Floating badges */}
+                        {/* Floating badges — hidden on small screens to prevent overflow */}
                         <motion.div
                             animate={{ y: [0, -8, 0] }}
                             transition={{ duration: 2.6, repeat: Infinity, delay: 0.4 }}
-                            className="absolute -top-4 -right-2 lg:-right-6 bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 shadow-xl"
+                            className="hidden lg:block absolute -top-4 -right-6 bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 shadow-xl"
                         >
                             <p className="text-xs text-gray-300">🤖 AI Agent Active</p>
                         </motion.div>
                         <motion.div
                             animate={{ y: [0, 8, 0] }}
                             transition={{ duration: 3.1, repeat: Infinity, delay: 1 }}
-                            className="absolute -bottom-4 -left-2 lg:-left-6 bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 shadow-xl"
+                            className="hidden lg:block absolute -bottom-4 -left-6 bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 shadow-xl"
                         >
                             <p className="text-xs text-green-400 flex items-center gap-1.5">
                                 <CheckCircle2 className="w-3 h-3" />
@@ -285,38 +277,25 @@ const Hero = () => {
                 </div>
             </div>
 
-            {/* ── Tech marquee strip ─────────────────────────────────── */}
-            <div className="relative mt-10 md:mt-14 overflow-hidden select-none">
-                {/* Fade edges */}
+            {/* ── Tech marquee strip (pure CSS animation) ──────────── */}
+            <div className="relative mt-10 md:mt-14 select-none overflow-hidden">
                 <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
                 <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
 
-                {/* Row 1 – slides left */}
-                <div className="flex mb-2">
-                    <div ref={marquee1} className="flex gap-3 flex-shrink-0 whitespace-nowrap">
-                        {[...techPills, ...techPills].map((tech, i) => (
-                            <span
-                                key={i}
-                                className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 flex-shrink-0"
-                            >
-                                {tech}
-                            </span>
-                        ))}
-                    </div>
+                <div className="flex animate-marquee-left mb-2 w-max">
+                    {[...techPills, ...techPills].map((tech, i) => (
+                        <span key={i} className="inline-flex items-center px-4 py-1.5 mx-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 whitespace-nowrap">
+                            {tech}
+                        </span>
+                    ))}
                 </div>
 
-                {/* Row 2 – slides right */}
-                <div className="flex">
-                    <div ref={marquee2} className="flex gap-3 flex-shrink-0 whitespace-nowrap">
-                        {[...techPills, ...techPills].map((tech, i) => (
-                            <span
-                                key={i}
-                                className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 flex-shrink-0"
-                            >
-                                {tech}
-                            </span>
-                        ))}
-                    </div>
+                <div className="flex animate-marquee-right w-max">
+                    {[...techPills, ...techPills].map((tech, i) => (
+                        <span key={i} className="inline-flex items-center px-4 py-1.5 mx-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-400 whitespace-nowrap">
+                            {tech}
+                        </span>
+                    ))}
                 </div>
             </div>
 

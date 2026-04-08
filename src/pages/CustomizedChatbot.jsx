@@ -271,7 +271,7 @@ const CustomizedChatbot = () => {
                     <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f12_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f12_1px,transparent_1px)] bg-[size:4rem_4rem]" />
                 </div>
 
-                <div className="container mx-auto px-6 relative z-10">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -323,7 +323,7 @@ const CustomizedChatbot = () => {
 
             {/* Features Grid */}
             <section className="py-20 relative">
-                <div className="container mx-auto px-6">
+                <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -370,7 +370,7 @@ const CustomizedChatbot = () => {
 
             {/* How It Works */}
             <section className="py-20 relative">
-                <div className="container mx-auto px-6">
+                <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -422,7 +422,7 @@ const CustomizedChatbot = () => {
 
             {/* Admin Panel Preview */}
             <section className="py-20 relative">
-                <div className="container mx-auto px-6">
+                <div className="container mx-auto px-4 sm:px-6">
                     <div className="max-w-6xl mx-auto">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -495,7 +495,7 @@ const CustomizedChatbot = () => {
             {/* CTA Section */}
             <section className="py-32 relative">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/5 to-transparent" />
-                <div className="container mx-auto px-6 relative">
+                <div className="container mx-auto px-4 sm:px-6 relative">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}

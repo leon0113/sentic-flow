@@ -1,9 +1,6 @@
-import React, { useRef, useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
+import { motion } from "framer-motion";
 import { Search, Cpu, BarChart3, ArrowRight } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
     {
@@ -13,7 +10,6 @@ const steps = [
         description: "We analyze your current marketing, design, and workflows to identify high-leverage growth opportunities and revenue leaks.",
         details: ["Revenue gap analysis", "Competitor research", "Tech stack audit", "Custom roadmap"],
         color: "from-blue-500 to-cyan-400",
-        delay: 0,
     },
     {
         number: "02",
@@ -22,7 +18,6 @@ const steps = [
         description: "Our team deploys AI agents, redesigns high-friction UI points, and launches targeted ad campaigns across all channels.",
         details: ["AI agent deployment", "UI/UX redesign", "CRM integration", "Ad campaign launch"],
         color: "from-purple-500 to-pink-500",
-        delay: 0.15,
     },
     {
         number: "03",
@@ -31,64 +26,24 @@ const steps = [
         description: "We monitor real-time data analytics to refine ROI, optimizing every touchpoint for maximum conversion and revenue growth.",
         details: ["Real-time analytics", "A/B testing", "Conversion optimization", "Monthly reporting"],
         color: "from-green-500 to-emerald-400",
-        delay: 0.3,
     },
 ];
 
 const Process = () => {
-    const sectionRef = useRef(null);
-    const lineRef    = useRef(null);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Left sticky heading
-            gsap.from(".proc-heading", {
-                x: -20, opacity: 0, duration: 0.7, ease: "power3.out",
-                scrollTrigger: { trigger: ".proc-heading", start: "top 95%", once: true },
-            });
-
-            // Animated progress line draw
-            gsap.fromTo(lineRef.current,
-                { scaleY: 0 },
-                {
-                    scaleY: 1,
-                    ease: "none",
-                    transformOrigin: "top center",
-                    scrollTrigger: {
-                        trigger: ".proc-steps",
-                        start: "top 70%",
-                        end: "bottom 80%",
-                        scrub: 1,
-                    },
-                }
-            );
-
-            // Step cards
-            steps.forEach((step, i) => {
-                gsap.from(`.proc-step-${i}`, {
-                    x: 20, opacity: 0, duration: 0.6, ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: `.proc-step-${i}`,
-                        start: "top 95%",
-                        once: true,
-                    },
-                });
-            });
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section ref={sectionRef} id="process" className="py-12 md:py-16 bg-black relative overflow-hidden">
-            {/* Background glow */}
+        <section id="process" className="py-12 md:py-16 bg-black relative overflow-hidden">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-900/8 rounded-full blur-[130px] pointer-events-none" />
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
 
-                    {/* Left — sticky heading */}
-                    <div className="proc-heading lg:w-5/12 lg:sticky lg:top-32">
+                    <motion.div
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.5 }}
+                        className="lg:w-5/12 lg:sticky lg:top-32"
+                    >
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                             <span className="text-xs font-semibold text-blue-400 tracking-wider uppercase">Our Process</span>
@@ -104,7 +59,6 @@ const Process = () => {
                         </p>
                         <div className="h-1 w-16 bg-linear-to-r from-blue-500 to-purple-500 rounded-full mb-8" />
 
-                        {/* Mini trust signals */}
                         <div className="space-y-3">
                             {["No long-term contracts", "Results within 30 days", "Dedicated growth team"].map((point, i) => (
                                 <div key={i} className="flex items-center gap-2.5 text-sm text-gray-400">
@@ -113,38 +67,33 @@ const Process = () => {
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </motion.div>
 
-                    {/* Right — steps */}
-                    <div className="lg:w-7/12 relative proc-steps">
-                        {/* Animated vertical line */}
+                    <div className="lg:w-7/12 relative">
+                        {/* Static progress line */}
                         <div className="absolute left-6 md:left-8 top-0 bottom-0 w-px bg-white/5">
-                            <div
-                                ref={lineRef}
-                                className="absolute inset-0 bg-linear-to-b from-blue-500 via-purple-500 to-green-500"
-                                style={{ transformOrigin: "top center" }}
-                            />
-                            {/* Glow */}
-                            <div className="absolute inset-0 bg-linear-to-b from-blue-500 via-purple-500 to-green-500 blur-md opacity-40" />
+                            <div className="absolute inset-0 bg-linear-to-b from-blue-500 via-purple-500 to-green-500 opacity-30" />
                         </div>
 
                         <div className="space-y-6 md:space-y-8">
                             {steps.map((step, index) => {
                                 const Icon = step.icon;
                                 return (
-                                    <div
+                                    <motion.div
                                         key={step.number}
-                                        className={`proc-step-${index} relative flex gap-6 md:gap-8 group`}
+                                        initial={{ opacity: 0, x: 20 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true, amount: 0.2 }}
+                                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                                        className="relative flex gap-6 md:gap-8 group"
                                     >
-                                        {/* Icon circle (on the line) */}
-                                        <div className="relative z-10 flex-shrink-0">
+                                        <div className="relative z-10 shrink-0">
                                             <div className={`w-12 h-12 md:w-16 md:h-16 rounded-full bg-linear-to-br ${step.color} flex items-center justify-center shadow-xl`}>
                                                 <Icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
                                             </div>
                                         </div>
 
-                                        {/* Card */}
-                                        <div className="flex-1 pb-2 group">
+                                        <div className="flex-1 pb-2">
                                             <div className="bg-zinc-900/60 border border-white/8 rounded-2xl p-5 md:p-7 hover:border-white/15 transition-all duration-400 hover:-translate-y-1">
                                                 <div className="flex items-center justify-between mb-4">
                                                     <span className={`text-sm font-bold text-transparent bg-clip-text bg-linear-to-r ${step.color}`}>
@@ -172,7 +121,7 @@ const Process = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 );
                             })}
                         </div>

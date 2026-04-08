@@ -10,8 +10,9 @@ import CustomizedChatbot from "./pages/CustomizedChatbot";
 function App() {
   return (
     <Router>
-      <div className="bg-black min-h-screen text-white font-sans selection:bg-blue-500/30">
-        <Navbar />
+      {/* Navbar lives OUTSIDE the overflow wrapper so fixed positioning is never broken */}
+      <Navbar />
+      <div className="bg-black min-h-screen text-white font-sans selection:bg-blue-500/30 overflow-x-clip">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/our-works" element={<OurWorks />} />

@@ -154,7 +154,7 @@ const AIAutomations = () => {
                     />
                 </div>
 
-                <div className="container mx-auto px-6 relative z-10">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -227,7 +227,7 @@ const AIAutomations = () => {
 
             {/* Stats Section */}
             <section className="py-20 relative">
-                <div className="container mx-auto px-6">
+                <div className="container mx-auto px-4 sm:px-6">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                         {stats.map((stat, index) => {
                             const Icon = stat.icon;
@@ -256,7 +256,7 @@ const AIAutomations = () => {
 
             {/* Projects Section */}
             <section className="py-20">
-                <div className="container mx-auto px-6">
+                <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -352,7 +352,7 @@ const AIAutomations = () => {
             {/* CTA Section */}
             <section className="py-32 relative">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/5 to-transparent" />
-                <div className="container mx-auto px-6 relative">
+                <div className="container mx-auto px-4 sm:px-6 relative">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
